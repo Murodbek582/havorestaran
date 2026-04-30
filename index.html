@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Yashil Voha | Afitsant Tizimi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Qorong'u fon modal uchun -->
+    <div class="overlay" id="overlay"></div>
+
+    <div class="app-container">
+        <!-- Chap panel - Menyu va Stollar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <h2>Yashil Voha</h2>
+            </div>
+            
+            <div class="table-selector">
+                <p>Joriy Stol</p>
+                <button id="tableBtn" class="btn-table">
+                    <span>Stol tanlanmagan</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+
+            <nav class="categories">
+                <h3>Kategoriyalar</h3>
+                <ul id="categoryList">
+                    <!-- Dinamik ravishda JS orqali to'ldiriladi -->
+                </ul>
+            </nav>
+            
+            <div style="margin-top: auto; padding-top: 20px; display: flex; flex-direction: column; gap: 10px;">
+                <a href="login.html" class="btn-table" style="text-decoration: none; text-align: center; justify-content: center; background-color: var(--primary-color); color: white;">
+                    <i class="fas fa-user-shield"></i> <span style="margin-left: 8px;">Admin Panel</span>
+                </a>
+                <button id="finishWorkBtn" class="btn-danger">
+                    <i class="fas fa-sign-out-alt"></i> <span style="margin-left: 8px;">Ishni tugatish</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Asosiy qism - Taomlar ro'yxati -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h2 id="currentCategoryTitle">Barcha Taomlar</h2>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Taom qidirish...">
+                </div>
+                <!-- Mobil cart tugmasi -->
+                <button class="mobile-cart-btn" id="mobileCartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="badge" id="cartBadge">0</span>
+                </button>
+            </header>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Taomlar bu yerga tushadi -->
+            </div>
+        </main>
+
+        <!-- O'ng panel - Buyurtmalar (Cart) -->
+        <aside class="order-panel" id="orderPanel">
+            <div class="order-header">
+                <h2>Joriy Buyurtma</h2>
+                <button class="close-cart" id="closeCartBtn"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="order-table-info">
+                <span id="orderTableNumber">Stol: ---</span>
+                <button id="clearOrderBtn" class="btn-text text-danger"><i class="fas fa-trash-alt"></i> Tozalash</button>
+            </div>
+
+            <div class="order-items" id="orderItems">
+                <!-- Tanlangan taomlar bu yerga tushadi -->
+                <div class="empty-cart">
+                    <i class="fas fa-utensils"></i>
+                    <p>Buyurtma bo'sh</p>
+                </div>
+            </div>
+
+            <div class="order-summary">
+                <div class="summary-line">
+                    <span>Xizmat haqi (10%)</span>
+                    <span id="serviceFee">0 so'm</span>
+                </div>
+                <div class="summary-line total">
+                    <span>Jami</span>
+                    <span id="totalPrice">0 so'm</span>
+                </div>
+                <button class="btn-primary w-100 send-order-btn" id="sendOrderBtn" disabled>
+                    Oshxonaga Jo'natish <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Stollarni tanlash modali -->
+    <div class="modal" id="tablesModal">
+        <div class="modal-header">
+            <h3>Stolni tanlang</h3>
+            <button class="close-modal" id="closeTablesModal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="tables-grid" id="tablesGrid">
+                <!-- Stollar raqamlari -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Ish yopilgandagi ekran -->
+    <div class="closed-overlay" id="closedOverlay" style="display: none;">
+        <div class="smiley">😊</div>
+        <h1>Biz yopildik!</h1>
+        <p>Ertaga ochilamiz, dam olishingiz xayrli bo'lsin!</p>
+        <button onclick="localStorage.removeItem('isClosed'); location.reload();" style="margin-top: 40px; color: var(--text-muted); cursor: pointer; font-size: 0.8rem;">(Qayta ochish - Admin)</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

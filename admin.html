@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yashil Voha | Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <h2>Boshqaruv</h2>
+            </div>
+            <ul class="admin-menu">
+                <li class="active" data-tab="dashboard">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </li>
+                <li data-tab="orders">
+                    <i class="fas fa-list-check"></i> Faol Buyurtmalar
+                </li>
+                <li data-tab="finance">
+                    <i class="fas fa-wallet"></i> Umumiy Hisobot
+                </li>
+                <li data-tab="menu_manage">
+                    <i class="fas fa-utensils"></i> Menyu Sozlamalari
+                </li>
+            </ul>
+            <div class="sidebar-bottom">
+                <a href="index.html" class="back-link">
+                    <i class="fas fa-sign-out-alt"></i> Afitsant tizimiga o'tish
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header class="admin-topbar">
+                <div class="date-time" id="clock">12:00:00</div>
+                <div class="admin-profile">
+                    <span>Adminstrator</span>
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </header>
+
+            <div class="tab-content" id="tab-content">
+                
+                <!-- Dashboard Tab -->
+                <div class="tab-pane active" id="dashboard">
+                    <div class="flex-between">
+                        <h2>Statistika Overview</h2>
+                        <button class="btn-primary" style="background-color: var(--danger-color);" onclick="clearStats()"><i class="fas fa-trash"></i> Barchasini Tozalash</button>
+                    </div>
+                    <div class="stats-grid" id="statsGrid">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-blue"><i class="fas fa-money-bill-wave"></i></div>
+                            <div class="stat-info">
+                                <p>Kunlik tushum</p>
+                                <h3 id="statRevenue">0 so'm</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-green"><i class="fas fa-receipt"></i></div>
+                            <div class="stat-info">
+                                <p>Bajarilgan buyurtmalar</p>
+                                <h3 id="statCompleted">0 ta</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-orange"><i class="fas fa-chair"></i></div>
+                            <div class="stat-info">
+                                <p>Band stollar</p>
+                                <h3 id="statActiveTables">0/20</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-purple"><i class="fas fa-clock"></i></div>
+                            <div class="stat-info">
+                                <p>Kutayotgan taomlar</p>
+                                <h3 id="statWaitingOrders">0 ta</h3>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="recent-section mt-30">
+                        <h3>So'nggi harakatlar</h3>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Stol</th>
+                                    <th>Afitsant</th>
+                                    <th>Summa</th>
+                                    <th>Vaqt</th>
+                                    <th>Holat</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentActionsTable">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Orders Tab -->
+                <div class="tab-pane" id="orders">
+                    <div class="flex-between">
+                        <h2>Faol Buyurtmalar (Oshxona & Kassa)</h2>
+                        <button class="btn-primary" onclick="window.renderOrders()"><i class="fas fa-sync"></i> Yangilash</button>
+                    </div>
+                    <div class="orders-kanban mt-20" id="ordersKanban">
+                        <div class="kanban-column" id="newOrdersCol">
+                            <h3 class="kb-header bg-red">Yangi (Oshxonaga)</h3>
+                            <div class="column-content" id="newOrdersContent"></div>
+                        </div>
+                        <div class="kanban-column" id="cookingOrdersCol">
+                            <h3 class="kb-header bg-yellow">Jarayonda (Oshxona)</h3>
+                            <div class="column-content" id="cookingOrdersContent"></div>
+                        </div>
+                        <div class="kanban-column" id="readyOrdersCol">
+                            <h3 class="kb-header bg-green">Tayyor (Kassa kutmoqda)</h3>
+                            <div class="column-content" id="readyOrdersContent"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Finance Tab -->
+                <div class="tab-pane" id="finance">
+                    <h2>Umumiy Hisobot (O'chmaydigan Baza)</h2>
+                    <div class="stats-grid mt-20">
+                        <div class="stat-card" style="grid-column: 1 / -1; display:flex; align-items:center; justify-content:center; padding: 40px; background: #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-radius:12px;">
+                            <div class="stat-icon bg-green" style="margin-right:20px; width:60px; height:60px; font-size:24px;"><i class="fas fa-vault"></i></div>
+                            <div class="stat-info" style="text-align:left;">
+                                <p style="font-size: 1.2rem; margin-bottom:5px;">Jami Topilgan Barcha Daromad</p>
+                                <h3 id="statTotalRevenueAllTime" style="font-size: 2rem; color: var(--green-color);">0 so'm</h3>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="recent-section mt-30">
+                        <h3>Barcha yopilgan buyurtmalar tarixi</h3>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Sana & Vaqt</th>
+                                    <th>Stol</th>
+                                    <th>Summa</th>
+                                </tr>
+                            </thead>
+                            <tbody id="allTimeFinanceTable">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Menu Manage Tab -->
+                <div class="tab-pane" id="menu_manage">
+                    <div class="flex-between">
+                        <h2>Menyu Boshqaruvi</h2>
+                        <button class="btn-primary" id="addDishBtn"><i class="fas fa-plus"></i> Yangi taom qo'shish</button>
+                    </div>
+                    <div class="mt-20">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Rasm</th>
+                                    <th>Nomi</th>
+                                    <th>Kategoriya</th>
+                                    <th>Narxi</th>
+                                    <th>Harakat</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminProductTable">
+                                <!-- JS olib keladi -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Taom Qo'shish / Tahrirlash Modali -->
+    <div class="modal-overlay" id="productModalOverlay"></div>
+    <div class="product-modal" id="productModal">
+        <h3 id="modalTitle" style="margin-bottom: 20px;">Yangi taom qo'shish</h3>
+        <form id="productForm">
+            <input type="hidden" id="productId">
+            
+            <div class="form-group">
+                <label>Nomi *</label>
+                <input type="text" id="productName" required class="form-input">
+            </div>
+            
+            <div class="form-group">
+                <label>Kategoriya *</label>
+                <select id="productCategory" required class="form-input">
+                    <option value="Issiq Taomlar">Issiq Taomlar</option>
+                    <option value="Salatlar">Salatlar</option>
+                    <option value="Ichimliklar">Ichimliklar</option>
+                    <option value="Shirinliklar">Shirinliklar</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Narxi (so'm) *</label>
+                <input type="number" id="productPrice" required class="form-input">
+            </div>
+
+            <div class="form-group">
+                <label>Qurilmadan rasm yuklash *</label>
+                <input type="file" id="productImgFile" accept="image/*" class="form-input">
+                <input type="hidden" id="productImgUrl">
+                <div style="margin-top: 10px;">
+                    <img id="imagePreview" src="" style="max-height: 100px; display: none; border-radius: 4px;">
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" id="closeModalBtn">Bekor qilish</button>
+                <button type="submit" class="btn-primary">Saqlash</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
